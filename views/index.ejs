@@ -1,0 +1,28 @@
+<!-- views/index.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <ul>
+    <% if (locals.users) {%>
+      <% users.forEach(user => { %>
+        <li>
+  ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>
+  <%= user.email %> <%= user.age %> <%= user.bio %>
+  <a href="/<%= user.id %>/update">Update</a>
+</li>
+      <% }); %>
+    <% } %>
+  </ul>
+    <form action="/search" method="GET">
+    <label for="firstName">Search for a name: </label>
+    <input type="text" name="firstName" id="firstName" required>
+    <button type="submit">Submit</button>
+  </form>
+  <a href="/create">Create a user</a>
+
+</body>
+</html>

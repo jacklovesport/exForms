@@ -1,0 +1,24 @@
+<!-- views/index.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+</head>
+<body>
+  <h1><%= title %></h1>
+  <ul>
+    <% if (locals.users) {%>
+      <% users.forEach(user => { %>
+        <li>
+  ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>
+  <%= user.email %> <%= user.age %> <%= user.bio %>
+  <a href="/<%= user.id %>/update">Update</a>
+</li>
+      <% }); %>
+    <% } %>
+  </ul>
+
+  <a href="/">Go back.</a>
+
+</body>
+</html>
